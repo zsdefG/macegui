@@ -1,5 +1,7 @@
 # MaceGUI
 
+> 中文文档 / Chinese: [README.zh-CN.md](README.zh-CN.md)
+
 **MaceKill add-on** (not a standalone mod). Adds the GUI extras the base mod does not draw: a watermark, an FPS/ping block and HUD layout offsets, all rendered through MaceKill's HUD service.
 
 ## Requirements
