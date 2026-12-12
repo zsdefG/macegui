@@ -13,6 +13,10 @@
 - X / Y offset of the HUD block
 - accent colour for the values
 
+## Legacy builds
+
+Older versions (including the pre-add-on 1.9.x / 1.14.x builds) are archived in [zsdefG/macekill-legacy](https://github.com/zsdefG/macekill-legacy).
+
 ## License
 
 MIT.
