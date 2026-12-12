@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "macegui",
+  "version": "${version}",
+  "name": "MaceGUI (MaceKill Addon)",
+  "icon": "assets/macegui/icon.png",
+  "description": "Add-on for MaceKill (not a standalone mod): GUI extras - watermark, FPS/ping block and HUD layout controls for the shared NightX HUD.",
+  "authors": ["zsdefG"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.macegui.MaceGuiClient"]
+  },
+  "custom": {
+    "macekill:role": "addon",
+    "macekill:host": "macekill"
+  },
+  "depends": {
+    "fabricloader": ">=0.16",
+    "minecraft": "~1.21",
+    "macekill": ">=2.0.13"
+  }
+}
