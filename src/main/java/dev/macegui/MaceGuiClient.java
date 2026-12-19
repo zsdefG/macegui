@@ -15,6 +15,7 @@ public final class MaceGuiClient implements ClientModInitializer {
                 .setScreen(new ConfigManagerScreen()));
         GuiTab tab = new GuiTab(settings);
         MaceApi.registerTab(tab);
+        MaceApi.registerTab(new ConfigTab());
         MaceApi.registerConfigModule(new GuiConfigModule(tab));
         GuiCommands.register();
         GuiHud hud = new GuiHud(settings);
