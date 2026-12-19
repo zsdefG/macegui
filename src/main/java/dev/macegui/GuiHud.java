@@ -10,6 +10,11 @@ import java.util.Locale;
 final class GuiHud {
 
     private final GuiSettings settings;
+    // Last formatted stats row and the numbers it was built from; the line is drawn every frame
+    // but only changes when FPS or ping does, so avoid String.format on the hot path.
+    private int statsFps = Integer.MIN_VALUE;
+    private int statsPing = Integer.MIN_VALUE;
+    private String statsLine = "";
 
     GuiHud(GuiSettings settings) {
         this.settings = settings;
@@ -34,8 +39,12 @@ final class GuiHud {
                 var info = minecraft.getConnection().getPlayerInfo(minecraft.player.getUUID());
                 ping = info == null ? 0 : info.getLatency();
             }
-            String line = String.format(Locale.ROOT, "FPS %d  ·  %d ms", fps, ping);
-            graphics.drawString(minecraft.font, line, x,
+            if (fps != statsFps || ping != statsPing) {
+                statsFps = fps;
+                statsPing = ping;
+                statsLine = String.format(Locale.ROOT, "FPS %d  ·  %d ms", fps, ping);
+            }
+            graphics.drawString(minecraft.font, statsLine, x,
                     y + (settings.watermark ? 22 : 0), settings.accentStats ? accent : 0xFFE6E6E6);
         }
     }

@@ -4,7 +4,7 @@
 
 ## 环境要求
 
-- [MaceKill](https://github.com/zsdefG/macekill) **>= 2.0.13**
+- [MaceKill](https://github.com/zsdefG/macekill) **>= 2.0.29**
 - Minecraft 1.21.1、Fabric Loader、Fabric API、Java 21
 
 ## 设置
@@ -12,6 +12,21 @@
 - 水印 / FPS / Ping 开关
 - 信息块的 X / Y 偏移
 - 数值是否使用主题色
+
+## 拖动编辑
+
+在设置页点击「拖动编辑 HUD 位置」，可直接拖动水印/信息块；关闭时自动保存偏移。
+
+## 配置管理（MaceGUI 页）
+
+F12 → `MaceGUI ·插件` 页新增「配置管理」分组，点「模块配置（MaceKill / Aura / Target / MaceGUI）」打开配置管理界面：
+
+- 顶部并列选择保存范围 **全部 / MaceKill / MaceAura / Target / MaceGUI**（只影响保存）；
+- 文件名输入框 + 保存按钮：同名文件存在时按钮变「覆盖全体/覆盖模块」，首次点击变为「确认覆盖」，再点一次才真正覆盖；下方实时显示所选文件**摘要**；
+- 文件列表位于 `config/Mace_config/`，支持**搜索框**（按文件名/类型/摘要过滤）、滚轮翻页；每行有「加载 / 改名 / 删除」：删除需再点「确认」，改名会填入输入框并在保存按钮上变「确认改名」；
+- 「加载」先打开**加载预览**：列出每个模块的改动项数、变动键示例、schema 迁移（v1→v2）或错误原因；可勾选要应用的模块（未安装/有错不可选），点「确认加载」应用；
+- 加载始终按文件自身类型（单模块文件恢复该模块，全体文件恢复其中可加载模块），应用前自动把当前设置备份到 `config/Mace_config/_backup/`，失败回滚；
+- 命令行：`/macegui config save <文件名>` 保存全体模块；`/macegui config load <文件名>` 加载并自动识别两种配置（带文件名 Tab 补全）；`/macegui config list` 列出摘要。
 
 ## 旧版本
 

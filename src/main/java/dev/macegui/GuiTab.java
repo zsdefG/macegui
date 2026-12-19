@@ -21,7 +21,7 @@ final class GuiTab implements NightXTab {
 
     @Override
     public String title() {
-        return "GUI";
+        return "MaceGUI";
     }
 
     @Override
